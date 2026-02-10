@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cyit6xhwws3bv" path="res://scenes/ingredient.tscn" id="1_xtxfm"]
 [ext_resource type="Resource" uid="uid://biaalcyshwwm" path="res://ingredients/bun.tres" id="2_lngyh"]
 [ext_resource type="Resource" uid="uid://dtev6vgx0rmf8" path="res://ingredients/cheese.tres" id="3_xiioq"]
+[ext_resource type="PackedScene" uid="uid://c7enqs2bxmq4j" path="res://scenes/magnet.tscn" id="4_b06mq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ifsth"]
 size = Vector2(1188.5, 27.5)
@@ -12,6 +13,7 @@ size = Vector2(1188.5, 27.5)
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2079748995]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1103362694]
+collision_mask = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=965452451]
 position = Vector2(1, 305)
@@ -28,3 +30,6 @@ data = ExtResource("3_xiioq")
 [node name="Ingredient3" parent="." unique_id=294880279 instance=ExtResource("1_xtxfm")]
 position = Vector2(234, -47)
 data = ExtResource("2_lngyh")
+
+[node name="Magnet" parent="." unique_id=1627739073 instance=ExtResource("4_b06mq")]
+position = Vector2(-1, -265)

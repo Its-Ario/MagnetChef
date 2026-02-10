@@ -3,6 +3,11 @@ extends RigidBody2D
 
 @export var data: IngredientData
 
+func get_half_height() -> float:
+	if $Sprite2D and $Sprite2D.texture:
+		return ($Sprite2D.texture.get_height() * scale.y) / 2.0
+	return 10.0
+
 func _ready() -> void:
 	if data:
 		initialize_ingredient()
