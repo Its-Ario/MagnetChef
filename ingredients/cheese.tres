@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://dtev6vgx0rmf8"]
+
+[ext_resource type="Script" uid="uid://cisamvwrd4fdj" path="res://resources/ingerdient_data.gd" id="1_bewc0"]
+[ext_resource type="Texture2D" uid="uid://dw3hvru8a4sw4" path="res://icon.svg" id="2_drw2b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_drw2b"]
+
+[resource]
+script = ExtResource("1_bewc0")
+texture = ExtResource("2_drw2b")
+collision_shape = SubResource("RectangleShape2D_drw2b")
+mass = 0.2
+friction = 0.1
+metadata/_custom_type_script = "uid://cisamvwrd4fdj"
