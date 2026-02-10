@@ -39,6 +39,9 @@ func attempt_catch() -> void:
 func pickup_object(body: RigidBody2D) -> void:
 	held_object = body
 	
+	if "is_on_belt" in body:
+		body.is_on_belt = false
+	
 	held_object.freeze = true
 	held_object.freeze_mode = RigidBody2D.FREEZE_MODE_KINEMATIC
 	
