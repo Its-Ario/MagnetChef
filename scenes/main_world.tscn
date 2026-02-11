@@ -14,7 +14,7 @@
 load_path = "res://.godot/imported/background.png-1fdba8b6a966ce2c2ffc607f7c096e95.ctex"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fda2g"]
-size = Vector2(80, 646)
+size = Vector2(60, 646)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lngyh"]
 size = Vector2(1152, 28)
@@ -44,7 +44,7 @@ collision_layer = 0
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Trash" unique_id=48917778]
-position = Vector2(-556, 0)
+position = Vector2(-566, 0)
 shape = SubResource("RectangleShape2D_fda2g")
 
 [node name="DeathZone" type="Area2D" parent="." unique_id=1975180725]

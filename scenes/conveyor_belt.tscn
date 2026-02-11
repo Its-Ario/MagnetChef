@@ -1,6 +1,21 @@
 [gd_scene format=3 uid="uid://xd2o7xi0oyu4"]
 
-[ext_resource type="Texture2D" uid="uid://nnjefi68qej5" path="res://assets/sprites/conveyor.png" id="1_t1o2b"]
+[ext_resource type="Texture2D" uid="uid://cv6gklgao14my" path="res://assets/sprites/conveyor2.png" id="1_fy46w"]
+[ext_resource type="Texture2D" uid="uid://d4m2hwicdwews" path="res://assets/sprites/conveyor.png" id="1_t1o2b"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4n2of"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_t1o2b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_fy46w")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t1o2b"]
 size = Vector2(512, 30)
@@ -8,9 +23,11 @@ size = Vector2(512, 30)
 [node name="ConveyerBelt" type="StaticBody2D" unique_id=956441657]
 constant_linear_velocity = Vector2(-100, 0)
 
-[node name="Conveyor" type="Sprite2D" parent="." unique_id=1867528557]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=172120056]
 scale = Vector2(4, 2)
-texture = ExtResource("1_t1o2b")
+sprite_frames = SubResource("SpriteFrames_4n2of")
+autoplay = "default"
+frame_progress = 0.44173184
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=261457895]
 position = Vector2(0, 1)

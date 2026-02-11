@@ -56,3 +56,8 @@ func lose_game() -> void:
 func restart_game() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
+
+
+func _on_trash_body_entered(body: Node2D) -> void:
+	if body is Ingredient:
+		body.queue_free()
