@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://dtev6vgx0rmf8"]
 
 [ext_resource type="Script" uid="uid://cisamvwrd4fdj" path="res://resources/ingerdient_data.gd" id="1_bewc0"]
-[ext_resource type="Texture2D" uid="uid://dw3hvru8a4sw4" path="res://icon.svg" id="2_drw2b"]
+[ext_resource type="Texture2D" uid="uid://fj3gv2u75ilg" path="res://assets/sprites/cheese.png" id="2_drw2b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_drw2b"]
-size = Vector2(200, 20)
+size = Vector2(64, 6)
 
 [resource]
 script = ExtResource("1_bewc0")

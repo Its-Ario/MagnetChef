@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://cihw0bihp80uc"]
+
+[ext_resource type="Script" uid="uid://cisamvwrd4fdj" path="res://resources/ingerdient_data.gd" id="1_ha6i6"]
+[ext_resource type="Texture2D" uid="uid://bfxefwnujmvvi" path="res://assets/sprites/patty.png" id="2_tkhbi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2pvui"]
+size = Vector2(64, 5)
+
+[resource]
+script = ExtResource("1_ha6i6")
+texture = ExtResource("2_tkhbi")
+collision_shape = SubResource("RectangleShape2D_2pvui")
+mass = 5.0
+friction = 1.0
+score_value = 100
+display_name = "Patty"
+metadata/_custom_type_script = "uid://cisamvwrd4fdj"

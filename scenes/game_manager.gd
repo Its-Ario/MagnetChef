@@ -25,4 +25,4 @@ func add_score(amount: int) -> void:
 
 func game_over() -> void:
 	print("GAME OVER")
-	get_tree().reload_current_scene()
+	get_tree().call_deferred("reload_current_scene")

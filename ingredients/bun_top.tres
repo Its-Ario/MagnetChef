@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://biaalcyshwwm"]
+
+[ext_resource type="Script" uid="uid://cisamvwrd4fdj" path="res://resources/ingerdient_data.gd" id="1_b5vuc"]
+[ext_resource type="Texture2D" uid="uid://cjp3h5tf2kuco" path="res://assets/sprites/burger_top.png" id="2_b5vuc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b5vuc"]
+size = Vector2(64, 14)
+
+[resource]
+script = ExtResource("1_b5vuc")
+texture = ExtResource("2_b5vuc")
+collision_shape = SubResource("RectangleShape2D_b5vuc")
+mass = 2.0
+friction = 1.0
+display_name = "Top Bun"
+metadata/_custom_type_script = "uid://cisamvwrd4fdj"

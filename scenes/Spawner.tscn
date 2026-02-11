@@ -3,13 +3,15 @@
 [ext_resource type="Script" uid="uid://bcg2y1lqd4ip7" path="res://scenes/spawner.gd" id="1_kyevh"]
 [ext_resource type="PackedScene" uid="uid://cyit6xhwws3bv" path="res://scenes/ingredient.tscn" id="2_nal4d"]
 [ext_resource type="Script" uid="uid://cisamvwrd4fdj" path="res://resources/ingerdient_data.gd" id="3_d4l02"]
-[ext_resource type="Resource" uid="uid://biaalcyshwwm" path="res://ingredients/bun.tres" id="4_ct5sn"]
+[ext_resource type="Resource" uid="uid://biaalcyshwwm" path="res://ingredients/bun_top.tres" id="4_ct5sn"]
 [ext_resource type="Resource" uid="uid://dtev6vgx0rmf8" path="res://ingredients/cheese.tres" id="5_gtjaa"]
+[ext_resource type="Resource" uid="uid://b4qrngof2ig68" path="res://ingredients/bun_bottom.tres" id="6_nal4d"]
+[ext_resource type="Resource" uid="uid://cihw0bihp80uc" path="res://ingredients/patty.tres" id="7_d4l02"]
 
 [node name="Spawner" type="Node2D" unique_id=1860041374]
 script = ExtResource("1_kyevh")
 ingredient_scene = ExtResource("2_nal4d")
-possible_ingredients = Array[ExtResource("3_d4l02")]([ExtResource("4_ct5sn"), ExtResource("5_gtjaa")])
+possible_ingredients = Array[ExtResource("3_d4l02")]([ExtResource("4_ct5sn"), ExtResource("5_gtjaa"), ExtResource("6_nal4d"), ExtResource("7_d4l02")])
 
 [node name="Timer" type="Timer" parent="." unique_id=623424974]
 wait_time = 2.0
