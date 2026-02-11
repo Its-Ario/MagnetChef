@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c3004mgrv3drl"]
+
+[ext_resource type="Texture2D" uid="uid://c01d7mvxk1iv3" path="res://assets/sprites/plate.png" id="1_u60wi"]
+
+[node name="Plate" type="StaticBody2D" unique_id=332470411]
+scale = Vector2(2, 2)
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=477241797]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1209823631]
+polygon = PackedVector2Array(-16, -6, -14, -6, -14, -4.5, -12.5, -4.5, -12.5, -3.5, 12.5, -3.5, 12.5, -4.5, 14, -4.5, 14, -6, 16, -6, 16, -2.5, 14.5, -2.5, 14.5, -1.5, 13.5, -1.5, 13.5, -0.5, -13.5, -0.5, -13.5, -1.5, -14.5, -1.5, -14.5, -2.5, -16, -2.5)
+
+[node name="Plate" type="Sprite2D" parent="." unique_id=2074765292]
+position = Vector2(0, -13)
+texture = ExtResource("1_u60wi")

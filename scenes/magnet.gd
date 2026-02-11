@@ -39,6 +39,9 @@ func attempt_catch() -> void:
 func pickup_object(body: RigidBody2D) -> void:
 	held_object = body
 	
+	held_object.collision_layer = 0
+	held_object.collision_mask = 0
+	
 	if "is_on_belt" in body:
 		body.is_on_belt = false
 	
@@ -58,6 +61,9 @@ func pickup_object(body: RigidBody2D) -> void:
 func drop_object() -> void:
 	if not held_object: return
 	var body = held_object
+	
+	body.collision_layer = 4 
+	body.collision_mask = 5
 	
 	remove_child(body)
 	get_tree().current_scene.add_child(body)

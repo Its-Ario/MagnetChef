@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://dw3hvru8a4sw4" path="res://icon.svg" id="2_6yxi5"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6yxi5"]
+radius = 138.0
+height = 276.0
 
 [resource]
 script = ExtResource("1_nf4be")

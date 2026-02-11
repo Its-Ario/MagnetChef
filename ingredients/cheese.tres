@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dw3hvru8a4sw4" path="res://icon.svg" id="2_drw2b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_drw2b"]
+size = Vector2(200, 20)
 
 [resource]
 script = ExtResource("1_bewc0")
