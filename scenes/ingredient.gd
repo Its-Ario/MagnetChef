@@ -38,10 +38,11 @@ func initialize_ingredient() -> void:
 		$CollisionShape2D.disabled = false 
 		
 func check_scoring() -> void:
-	print(position.y)
-	if linear_velocity.length() < velocity_threshold and angular_velocity < 0.1 and position.y > 0:
-		print("SCORE")
+	if linear_velocity.length() < velocity_threshold and angular_velocity < 0.1 and position.y > 0 and has_scored == false:
 		confirm_score()
+		var camera = get_viewport().get_camera_2d() as ShakeCamera
+		if camera:
+			camera.add_trauma(0.3)
 
 func confirm_score() -> void:
 	has_scored = true

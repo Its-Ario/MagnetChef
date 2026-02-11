@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://dg720edl8kx8v"]
+
+[ext_resource type="Script" uid="uid://bfmm3kojh5bbh" path="res://scenes/start_screen.gd" id="1_he1sj"]
+[ext_resource type="Texture2D" uid="uid://cjp76x6i81l5w" path="res://assets/menu_bg.png" id="1_tx5wa"]
+[ext_resource type="FontFile" uid="uid://836gk5b2ilk5" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="2_o7i0r"]
+
+[node name="StartScreen" type="Control" unique_id=779162659]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_he1sj")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=430203730]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_tx5wa")
+expand_mode = 1
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1062373996]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.39215687)
+
+[node name="Label" type="Label" parent="." unique_id=1638180713]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -340.0
+offset_top = 194.0
+offset_right = 340.0
+offset_bottom = 258.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.996903, 0, 0.14647245, 1)
+theme_override_fonts/font = ExtResource("2_o7i0r")
+theme_override_font_sizes/font_size = 64
+text = "MAGNET CHEF"
+
+[node name="ButtonContainer" type="VBoxContainer" parent="." unique_id=1064077016]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="StartButton" type="Button" parent="ButtonContainer" unique_id=1982963664]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_o7i0r")
+theme_override_font_sizes/font_size = 32
+text = "START GAME"
+
+[node name="QuitButton" type="Button" parent="ButtonContainer" unique_id=1001033880]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_o7i0r")
+theme_override_font_sizes/font_size = 32
+text = "QUIT"
+
+[connection signal="pressed" from="ButtonContainer/StartButton" to="." method="on_start_pressed"]
+[connection signal="pressed" from="ButtonContainer/QuitButton" to="." method="on_quit_pressed"]

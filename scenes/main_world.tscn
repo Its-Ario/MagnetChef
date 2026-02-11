@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://cbiawbd2gl4tv"]
+
+[ext_resource type="Script" uid="uid://dmxdx8nyppyqc" path="res://scenes/game_manager.gd" id="1_5irk3"]
+[ext_resource type="PackedScene" uid="uid://ctfnnwk4su57h" path="res://scenes/spawner.tscn" id="2_wj2hs"]
+[ext_resource type="PackedScene" uid="uid://c7enqs2bxmq4j" path="res://scenes/magnet.tscn" id="3_oa7qk"]
+[ext_resource type="Script" uid="uid://0fneguksb3iv" path="res://scenes/camera_2d.gd" id="3_wj2hs"]
+[ext_resource type="PackedScene" uid="uid://xd2o7xi0oyu4" path="res://scenes/conveyor_belt.tscn" id="4_bokwj"]
+[ext_resource type="PackedScene" uid="uid://c3004mgrv3drl" path="res://scenes/plate.tscn" id="5_avgj4"]
+[ext_resource type="PackedScene" uid="uid://cf41ocl3efbyi" path="res://scenes/wall.tscn" id="6_sr1c3"]
+[ext_resource type="FontFile" uid="uid://836gk5b2ilk5" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="7_urbfd"]
+[ext_resource type="FontFile" uid="uid://vgm8e8gb8cpw" path="res://assets/fonts/PixelOperator8.ttf" id="8_kdq54"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fda2g"]
+load_path = "res://.godot/imported/background.png-1fdba8b6a966ce2c2ffc607f7c096e95.ctex"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fda2g"]
+size = Vector2(80, 646)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lngyh"]
+size = Vector2(1152, 28)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u375m"]
+bg_color = Color(0.41687077, 0.5742177, 1, 1)
+
+[node name="MainWorld" type="Node2D" unique_id=1841672299]
+script = ExtResource("1_5irk3")
+
+[node name="Spawner" parent="." unique_id=1860041374 instance=ExtResource("2_wj2hs")]
+position = Vector2(554.99994, -90)
+scale = Vector2(0.99999994, 0.9999999)
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1061897737]
+scale = Vector2(0.423177, 0.42317712)
+texture = SubResource("CompressedTexture2D_fda2g")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2079748995]
+script = ExtResource("3_wj2hs")
+
+[node name="Magnet" parent="." unique_id=1627739073 instance=ExtResource("3_oa7qk")]
+position = Vector2(-1, -265)
+
+[node name="Trash" type="Area2D" parent="." unique_id=1750088092]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trash" unique_id=48917778]
+position = Vector2(-556, 0)
+shape = SubResource("RectangleShape2D_fda2g")
+
+[node name="DeathZone" type="Area2D" parent="." unique_id=1975180725]
+position = Vector2(0, 310)
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathZone" unique_id=1092743539]
+shape = SubResource("RectangleShape2D_lngyh")
+
+[node name="ConveyerBelt" parent="." unique_id=956441657 instance=ExtResource("4_bokwj")]
+position = Vector2(320, 14)
+
+[node name="Plate" parent="." unique_id=332470411 instance=ExtResource("5_avgj4")]
+position = Vector2(-399, 295)
+scale = Vector2(6, 6)
+
+[node name="Wall2" parent="." unique_id=674450136 instance=ExtResource("6_sr1c3")]
+position = Vector2(-553, -335)
+rotation = 1.5707964
+scale = Vector2(1, 4.765)
+
+[node name="Wall" parent="." unique_id=582969265 instance=ExtResource("6_sr1c3")]
+position = Vector2(586, 304)
+scale = Vector2(1, 2.625)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=2134365597]
+
+[node name="GameOverScreen" type="Control" parent="HUD" unique_id=1537252422]
+layout_mode = 3
+anchor_left = 0.28819445
+anchor_top = 0.28549382
+anchor_right = 1.2534722
+anchor_bottom = 1.2546296
+offset_left = -332.0
+offset_top = -185.0
+offset_right = -292.0
+offset_bottom = -165.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="HUD/GameOverScreen" unique_id=166386909]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 1.5
+anchor_bottom = 1.5
+offset_left = -576.0
+offset_top = -324.0
+offset_right = -576.0
+offset_bottom = -324.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5882353)
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="HUD/GameOverScreen" unique_id=1511518264]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.99691355
+anchor_right = 1.0
+anchor_bottom = 0.99691355
+offset_left = -793.0
+offset_top = -369.0
+offset_right = -359.0
+offset_bottom = -279.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_urbfd")
+theme_override_font_sizes/font_size = 32
+text = "GAME OVER!"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="RestartButton" type="Button" parent="HUD/GameOverScreen" unique_id=1557086215]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.99691355
+anchor_right = 1.0
+anchor_bottom = 0.99691355
+offset_left = -720.0
+offset_top = -267.0
+offset_right = -432.0
+offset_bottom = -232.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("7_urbfd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_u375m")
+text = "TRY AGAIN"
+metadata/_edit_use_anchors_ = true
+
+[node name="ScoreLabel" type="Label" parent="HUD" unique_id=961029892]
+offset_left = 40.0
+offset_top = 16.0
+offset_right = 170.0
+offset_bottom = 39.0
+theme_override_fonts/font = ExtResource("8_kdq54")
+text = "SCORE: 000"
+metadata/_edit_use_anchors_ = true
+
+[node name="LivesLabel" type="Label" parent="HUD" unique_id=1250005289]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -125.0
+offset_top = 16.0
+offset_right = -27.0
+offset_bottom = 39.0
+grow_horizontal = 0
+theme_override_fonts/font = ExtResource("8_kdq54")
+text = "LIVES: 5"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="body_entered" from="Trash" to="." method="_on_trash_body_entered"]
+[connection signal="body_entered" from="DeathZone" to="." method="_on_death_zone_body_entered"]
