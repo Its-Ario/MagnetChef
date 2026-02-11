@@ -54,7 +54,7 @@ func attempt_catch() -> void:
 	var bodies = $SuctionArea.get_overlapping_bodies()
 	for body in bodies:
 		if body is Ingredient:
-			if not held_items.has(body) and len(held_items) < 3:
+			if not held_items.has(body) and len(held_items) < 3 and not body.is_placed:
 				add_to_stack(body)
 
 func add_to_stack(body: RigidBody2D) -> void:

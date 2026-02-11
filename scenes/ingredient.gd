@@ -5,6 +5,7 @@ extends RigidBody2D
 
 #var belt_speed: float = 100.0 
 #var is_on_belt: bool = true
+var is_placed: bool = false
 var has_scored: bool = false
 var velocity_threshold: float = 5.0 
 
@@ -18,6 +19,9 @@ func _ready() -> void:
 	
 	if data:
 		initialize_ingredient()
+		
+func _physics_process(delta: float) -> void:
+	check_scoring()
 
 func initialize_ingredient() -> void:
 	$Sprite2D.texture = data.texture
@@ -30,16 +34,18 @@ func initialize_ingredient() -> void:
 	physics_material_override = phys_mat
 	
 	if data.collision_shape:
-		print("SHAPE")   
 		$CollisionShape2D.shape = data.collision_shape
 		$CollisionShape2D.disabled = false 
 		
 func check_scoring() -> void:
-	if linear_velocity.length() < velocity_threshold and angular_velocity < 0.1:
+	print(position.y)
+	if linear_velocity.length() < velocity_threshold and angular_velocity < 0.1 and position.y > 0:
+		print("SCORE")
 		confirm_score()
 
 func confirm_score() -> void:
 	has_scored = true
+	is_placed = true
 	
 	var game_manager = get_tree().current_scene as GameManager
 	if game_manager:
