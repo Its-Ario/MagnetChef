@@ -31,3 +31,6 @@ shape = SubResource("RectangleShape2D_oylys")
 
 [node name="AttachPoint" type="Marker2D" parent="." unique_id=1965060668]
 position = Vector2(0, 59)
+
+[node name="ChainPivot" type="Node2D" parent="." unique_id=1100479615]
+position = Vector2(0, 59)

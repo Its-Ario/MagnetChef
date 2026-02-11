@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cbiawbd2gl4tv"]
+
+[ext_resource type="Script" uid="uid://dmxdx8nyppyqc" path="res://scenes/game_manager.gd" id="1_xiioq"]
+[ext_resource type="PackedScene" uid="uid://ctfnnwk4su57h" path="res://scenes/Spawner.tscn" id="2_lngyh"]
+[ext_resource type="PackedScene" uid="uid://c7enqs2bxmq4j" path="res://scenes/magnet.tscn" id="4_b06mq"]
+[ext_resource type="PackedScene" uid="uid://c3004mgrv3drl" path="res://scenes/plate.tscn" id="5_444es"]
+[ext_resource type="PackedScene" uid="uid://xd2o7xi0oyu4" path="res://scenes/ConveyorBelt.tscn" id="5_fda2g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lngyh"]
+size = Vector2(1152, 28)
+
+[node name="MainTest" type="Node2D" unique_id=1841672299]
+script = ExtResource("1_xiioq")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2079748995]
+
+[node name="Magnet" parent="." unique_id=1627739073 instance=ExtResource("4_b06mq")]
+position = Vector2(-1, -265)
+
+[node name="Spawner" parent="." unique_id=1860041374 instance=ExtResource("2_lngyh")]
+position = Vector2(555, -90)
+
+[node name="DeathZone" type="Area2D" parent="." unique_id=1975180725]
+position = Vector2(0, 310)
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathZone" unique_id=1092743539]
+shape = SubResource("RectangleShape2D_lngyh")
+
+[node name="ConveyerBelt" parent="." unique_id=956441657 instance=ExtResource("5_fda2g")]
+position = Vector2(320, 14)
+
+[node name="Plate" parent="." unique_id=332470411 instance=ExtResource("5_444es")]
+position = Vector2(-399, 295)
+scale = Vector2(6, 6)
+
+[connection signal="body_entered" from="DeathZone" to="." method="_on_death_zone_body_entered"]
