@@ -32,7 +32,23 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.39215687)
 
-[node name="Label" type="Label" parent="." unique_id=1638180713]
+[node name="Tutorial" type="Label" parent="." unique_id=1706176448]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -234.0
+offset_top = -89.0
+offset_right = 234.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Baraye tekoon dadan ahanroba az arrow key estefade konid
+Bayad item haro tooye boshghab sefid bendazin va nayoftan"
+
+[node name="Title" type="Label" parent="." unique_id=1638180713]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5

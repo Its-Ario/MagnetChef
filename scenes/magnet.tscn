@@ -34,3 +34,13 @@ position = Vector2(0, 59)
 
 [node name="ChainPivot" type="Node2D" parent="." unique_id=1100479615]
 position = Vector2(0, 59)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=436292253]
+position = Vector2(0, 59)
+emitting = false
+amount = 16
+one_shot = true
+spread = 180.0
+initial_velocity_min = 200.0
+initial_velocity_max = 200.0
+color = Color(0.9599667, 0.59805405, 0, 1)

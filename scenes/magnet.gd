@@ -56,6 +56,7 @@ func attempt_catch() -> void:
 		if body is Ingredient:
 			if not held_items.has(body) and len(held_items) < 3 and not body.is_placed:
 				add_to_stack(body)
+				$CPUParticles2D.emitting = true
 
 func add_to_stack(body: RigidBody2D) -> void:
 	body.freeze = true
