@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://c7enqs2bxmq4j" path="res://scenes/magnet.tscn" id="4_b06mq"]
 [ext_resource type="PackedScene" uid="uid://c3004mgrv3drl" path="res://scenes/plate.tscn" id="5_444es"]
 [ext_resource type="PackedScene" uid="uid://xd2o7xi0oyu4" path="res://scenes/ConveyorBelt.tscn" id="5_fda2g"]
+[ext_resource type="PackedScene" uid="uid://cf41ocl3efbyi" path="res://scenes/Wall.tscn" id="6_fda2g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lngyh"]
 size = Vector2(1152, 28)
@@ -34,5 +35,14 @@ position = Vector2(320, 14)
 [node name="Plate" parent="." unique_id=332470411 instance=ExtResource("5_444es")]
 position = Vector2(-399, 295)
 scale = Vector2(6, 6)
+
+[node name="Wall2" parent="." unique_id=674450136 instance=ExtResource("6_fda2g")]
+position = Vector2(-553, -335)
+rotation = 1.5707964
+scale = Vector2(1, 4.765)
+
+[node name="Wall" parent="." unique_id=582969265 instance=ExtResource("6_fda2g")]
+position = Vector2(586, 304)
+scale = Vector2(1, 2.625)
 
 [connection signal="body_entered" from="DeathZone" to="." method="_on_death_zone_body_entered"]
